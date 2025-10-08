@@ -122,7 +122,7 @@ const Achievements = () => {
                 <img
                   src={photo.src}
                   alt={photo.alt}
-                  className="w-full h-[75vh] object-cover rounded-3xl border border-gray-200 shadow-2xl"
+                  className="w-full h-[75vh] object-cover rounded-3xl border border-gray-200 shadow-[0_8px_16px_rgba(0,0,0,0.1)]"
                 />
               </motion.div>
             ))}

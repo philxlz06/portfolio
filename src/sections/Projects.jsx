@@ -61,7 +61,7 @@ const Projects = () => {
             className="relative"
           >
             {/* Main Screenshot Display */}
-            <div className="relative bg-white/50 rounded-3xl border border-gray-200 overflow-hidden">
+            <div className="relative bg-white/50 rounded-3xl border border-gray-200 overflow-hidden shadow-[0_4px_6px_rgba(0,0,0,0.07)] hover:shadow-[0_8px_16px_rgba(0,0,0,0.1)] transition-shadow duration-300">
               <div className="relative aspect-video">
                 {screenshots.map((screenshot, index) => (
                   <motion.img

@@ -3,10 +3,10 @@ import presentPhoto from '../assets/present.jpg';
 
 const Research = () => {
   const highlights = [
-    "Benchmarked RSA, AES-256, and Hill Cipher across multiple platforms",
-    "Utilized machine learning to identify optimal encryption configurations",
-    "Analyzed energy consumption patterns on AWS EC2 and Raspberry Pi",
-    "Explored environmental impact reduction across millions of devices",
+    "Collected performance data across RSA, AES (varying key sizes), and Hill Cipher",
+    "Built linear regression model to predict encryption performance",
+    "Analyzed data from Raspberry Pi and AWS EC2 platforms",
+    "Explored energy-efficient encryption configurations through ML",
   ];
 
   return (
@@ -41,7 +41,7 @@ const Research = () => {
             viewport={{ once: true }}
             className="relative order-2 lg:order-1"
           >
-            <div className="relative rounded-3xl overflow-hidden border border-gray-200 shadow-2xl">
+            <div className="relative rounded-3xl overflow-hidden border border-gray-200 shadow-[0_4px_6px_rgba(0,0,0,0.07)] hover:shadow-[0_8px_16px_rgba(0,0,0,0.1)] transition-shadow duration-300">
               <img
                 src={presentPhoto}
                 alt="Presenting research to judges"
@@ -102,9 +102,10 @@ const Research = () => {
                 environmental impact.
               </p>
               <p className="text-gray-600 leading-relaxed">
-                Benchmarked RSA, AES-256, and Hill Cipher across AWS EC2 and Raspberry Pi,
-                using machine learning to identify the most energy-efficient encryption
-                configurations without compromising security.
+                Collected performance data across multiple encryption algorithms (RSA, AES with varying key sizes, Hill Cipher) on different platforms including Raspberry Pi and AWS EC2.
+              </p>
+              <p className="text-gray-600 leading-relaxed">
+                Built a linear regression model to predict encryption performance based on collected metrics, exploring whether energy-efficient encryption configurations could be identified through machine learning.
               </p>
             </motion.div>
 
@@ -114,19 +115,20 @@ const Research = () => {
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.6 }}
               viewport={{ once: true }}
-              className="bg-gradient-to-r from-green-900/30 to-emerald-900/30 border border-green-800/50 rounded-2xl p-4"
+              className="bg-gradient-to-r from-green-900/30 to-emerald-900/30 border border-green-800/50 rounded-2xl p-4 shadow-sm"
             >
-              <h4 className="text-emerald-400 font-semibold mb-2 flex items-center gap-2">
+              <h4 className="text-emerald-600 font-semibold mb-2 flex items-center gap-2">
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M6.672 1.911a1 1 0 10-1.932.518l.259.966a1 1 0 001.932-.518l-.26-.966zM2.429 4.74a1 1 0 10-.517 1.932l.966.259a1 1 0 00.517-1.932l-.966-.26zm8.814-.569a1 1 0 00-1.415-1.414l-.707.707a1 1 0 101.415 1.415l.707-.708zm-7.071 7.072l.707-.707A1 1 0 003.465 9.12l-.708.707a1 1 0 001.415 1.415zm3.2-5.171a1 1 0 00-1.3 1.3l4 10a1 1 0 001.823.075l1.38-2.759 3.018 3.02a1 1 0 001.414-1.415l-3.019-3.02 2.76-1.379a1 1 0 00-.076-1.822l-10-4z" clipRule="evenodd" />
                 </svg>
                 Research Goal
               </h4>
               <p className="text-gray-600 text-sm leading-relaxed">
-                Find optimal encryption setups that could save energy across millions of devices
+                Determine if optimal encryption setups could save energy across millions of devices
                 and reduce the environmental footprint of cryptographic operations.
               </p>
             </motion.div>
+
 
             {/* Key Highlights */}
             <motion.div
