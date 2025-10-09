@@ -1,7 +1,16 @@
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { useRef } from 'react';
 import presentPhoto from '../assets/present.jpg';
 
 const Research = () => {
+  const photoRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: photoRef,
+    offset: ["start end", "end start"]
+  });
+
+  const photoY = useTransform(scrollYProgress, [0, 1], [50, -50]);
   const highlights = [
     "Collected performance data across RSA, AES (varying key sizes), and Hill Cipher",
     "Built linear regression model to predict encryption performance",
@@ -15,10 +24,10 @@ const Research = () => {
 
         {/* Section Title */}
         <motion.h2
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
+          transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
+          viewport={{ once: true, margin: "-50px" }}
           className="text-4xl md:text-6xl font-semibold mb-20 text-center text-gray-900"
         >
           Research
@@ -35,13 +44,18 @@ const Research = () => {
 
           {/* Left side - Photo */}
           <motion.div
+            ref={photoRef}
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
+            whileHover={{ scale: 1.03 }}
             transition={{ duration: 0.8, delay: 0.2 }}
             viewport={{ once: true }}
             className="relative order-2 lg:order-1"
           >
-            <div className="relative rounded-3xl overflow-hidden border border-gray-200 shadow-[0_4px_6px_rgba(0,0,0,0.07)] hover:shadow-[0_8px_16px_rgba(0,0,0,0.1)] transition-shadow duration-300">
+            <motion.div
+              style={{ y: photoY }}
+              className="relative rounded-3xl overflow-hidden border border-gray-200 shadow-[0_4px_6px_rgba(0,0,0,0.07)] hover:shadow-[0_12px_24px_rgba(0,0,0,0.15)] transition-shadow duration-300"
+            >
               <img
                 src={presentPhoto}
                 alt="Presenting research to judges"
@@ -50,7 +64,7 @@ const Research = () => {
 
               {/* Green glow effect for environmental theme */}
               <div className="absolute -inset-1 bg-gradient-to-r from-green-600 to-emerald-500 rounded-3xl blur-2xl opacity-20 -z-10"></div>
-            </div>
+            </motion.div>
           </motion.div>
 
           {/* Right side - Content */}
@@ -60,13 +74,20 @@ const Research = () => {
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
+              whileHover={{ scale: 1.05, x: 5 }}
               transition={{ duration: 0.5, delay: 0.3 }}
               viewport={{ once: true }}
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-green-600 to-emerald-500 px-4 py-2 rounded-full"
+              className="inline-flex items-center gap-2 bg-gradient-to-r from-green-600 to-emerald-500 px-4 py-2 rounded-full shadow-lg hover:shadow-xl transition-shadow duration-300 cursor-pointer"
             >
-              <svg className="w-5 h-5 text-gray-900" fill="currentColor" viewBox="0 0 20 20">
+              <motion.svg
+                whileHover={{ y: [0, -3, 0] }}
+                transition={{ duration: 0.5, repeat: Infinity }}
+                className="w-5 h-5 text-gray-900"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
                 <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z" />
-              </svg>
+              </motion.svg>
               <span className="text-gray-900 font-semibold text-sm">Research Experience</span>
             </motion.div>
 

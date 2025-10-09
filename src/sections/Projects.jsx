@@ -24,10 +24,10 @@ const Projects = () => {
 
         {/* Section Title */}
         <motion.h2
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
+          transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
+          viewport={{ once: true, margin: "-50px" }}
           className="text-4xl md:text-6xl font-semibold mb-20 text-center text-gray-900"
         >
           Projects
@@ -56,12 +56,13 @@ const Projects = () => {
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
+            whileHover={{ scale: 1.02 }}
             transition={{ duration: 0.8, delay: 0.2 }}
             viewport={{ once: true, margin: "-100px" }}
             className="relative"
           >
             {/* Main Screenshot Display */}
-            <div className="relative bg-white/50 rounded-3xl border border-gray-200 overflow-hidden shadow-[0_4px_6px_rgba(0,0,0,0.07)] hover:shadow-[0_8px_16px_rgba(0,0,0,0.1)] transition-shadow duration-300">
+            <div className="relative bg-white/50 rounded-3xl border border-gray-200 overflow-hidden shadow-[0_4px_6px_rgba(0,0,0,0.07)] hover:shadow-[0_12px_24px_rgba(0,0,0,0.15)] transition-shadow duration-300">
               <div className="relative aspect-video">
                 {screenshots.map((screenshot, index) => (
                   <motion.img
@@ -82,9 +83,11 @@ const Projects = () => {
               {/* Screenshot Navigation Dots */}
               <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2">
                 {screenshots.map((_, index) => (
-                  <button
+                  <motion.button
                     key={index}
                     onClick={() => setActiveScreenshot(index)}
+                    whileHover={{ scale: 1.2 }}
+                    whileTap={{ scale: 0.9 }}
                     className={`w-2 h-2 rounded-full transition-all duration-300 ${
                       activeScreenshot === index
                         ? 'bg-white w-8'
@@ -106,7 +109,7 @@ const Projects = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
             viewport={{ once: true, margin: "-100px" }}
-            className="bg-white/50 backdrop-blur-sm rounded-3xl p-8 lg:p-12 border border-gray-200 space-y-8"
+            className="bg-white/50 backdrop-blur-sm rounded-3xl p-8 lg:p-12 border border-gray-200 space-y-8 shadow-[0_4px_6px_rgba(0,0,0,0.07)] hover:shadow-[0_12px_24px_rgba(0,0,0,0.12)] hover:scale-[1.02] hover:-translate-y-1 transition-all duration-300 cursor-pointer"
           >
 
             {/* Key Features */}
@@ -166,8 +169,9 @@ const Projects = () => {
                     whileInView={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.3, delay: index * 0.1 }}
                     viewport={{ once: true }}
-                    whileHover={{ scale: 1.05 }}
-                    className={`px-4 py-2 bg-gradient-to-r ${tech.color} rounded-full text-gray-900 text-sm font-medium shadow-lg`}
+                    whileHover={{ scale: 1.1, rotate: [0, -3, 3, 0] }}
+                    whileTap={{ scale: 0.95 }}
+                    className={`px-4 py-2 bg-gradient-to-r ${tech.color} rounded-full text-gray-900 text-sm font-medium shadow-lg hover:shadow-xl transition-shadow duration-300 cursor-pointer`}
                   >
                     {tech.name}
                   </motion.span>

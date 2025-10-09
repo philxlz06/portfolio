@@ -24,10 +24,10 @@ const Achievements = () => {
 
           {/* Section Title */}
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
+            transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
+            viewport={{ once: true, margin: "-50px" }}
             className="text-4xl md:text-6xl font-semibold mb-16 text-center text-gray-900"
           >
             Achievements
@@ -37,23 +37,31 @@ const Achievements = () => {
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
+            whileHover={{ scale: 1.02, y: -4 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
             viewport={{ once: true, margin: "-100px" }}
-            className="bg-white/50 backdrop-blur-sm rounded-3xl p-8 lg:p-12 border border-gray-200 text-center space-y-6"
+            className="bg-white/50 backdrop-blur-sm rounded-3xl p-8 lg:p-12 border border-gray-200 text-center space-y-6 shadow-[0_4px_6px_rgba(0,0,0,0.07)] hover:shadow-[0_12px_24px_rgba(0,0,0,0.12)] transition-shadow duration-300 cursor-pointer"
           >
 
             {/* Award Badge */}
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
+              whileHover={{ scale: 1.1, rotate: [0, -3, 3, 0] }}
               transition={{ duration: 0.5, delay: 0.2 }}
               viewport={{ once: true }}
               className="flex justify-center"
             >
-              <div className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-cyan-500 px-4 py-2 rounded-full">
-                <svg className="w-5 h-5 text-gray-900" fill="currentColor" viewBox="0 0 20 20">
+              <div className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-cyan-500 px-4 py-2 rounded-full shadow-lg hover:shadow-xl transition-shadow duration-300 cursor-pointer">
+                <motion.svg
+                  whileHover={{ rotate: 360 }}
+                  transition={{ duration: 0.6 }}
+                  className="w-5 h-5 text-gray-900"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
                   <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                </svg>
+                </motion.svg>
                 <span className="text-gray-900 font-semibold text-sm">Winner</span>
               </div>
             </motion.div>
@@ -85,9 +93,9 @@ const Achievements = () => {
               href="https://lnkd.in/g86zH8YA"
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={{ scale: 1.05 }}
+              whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.95 }}
-              className="inline-flex items-center gap-2 bg-white text-black px-6 py-3 rounded-full font-medium hover:bg-gray-200 transition-colors"
+              className="inline-flex items-center gap-2 bg-white text-black px-6 py-3 rounded-full font-medium hover:bg-gray-200 hover:shadow-md transition-all duration-300"
             >
               View on Devpost
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -117,12 +125,14 @@ const Achievements = () => {
             ].map((photo, index) => (
               <motion.div
                 key={index}
-                className="flex-shrink-0 w-[80vw] md:w-[65vw] lg:w-[50vw]"
+                whileHover={{ scale: 1.05, y: -8 }}
+                transition={{ duration: 0.3, ease: "easeOut" }}
+                className="flex-shrink-0 w-[80vw] md:w-[65vw] lg:w-[50vw] cursor-pointer"
               >
-                <img
+                <motion.img
                   src={photo.src}
                   alt={photo.alt}
-                  className="w-full h-[75vh] object-cover rounded-3xl border border-gray-200 shadow-[0_8px_16px_rgba(0,0,0,0.1)]"
+                  className="w-full h-[75vh] object-cover rounded-3xl border border-gray-200 shadow-[0_8px_16px_rgba(0,0,0,0.1)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.2)] transition-shadow duration-300"
                 />
               </motion.div>
             ))}

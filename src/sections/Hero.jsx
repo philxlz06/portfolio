@@ -1,9 +1,10 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { useRef } from 'react';
-import photo from '../assets/photo.jpg';
+import { useRef, useState } from 'react';
+import stickFigure from '../assets/stick.jpg';
 
 const Hero = () => {
   const sectionRef = useRef(null);
+  const [isClicked, setIsClicked] = useState(false);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -63,23 +64,42 @@ const Hero = () => {
           </motion.h2>
         </div>
 
-        {/* Right side - Photo with Apple-style presentation */}
+        {/* Right side - Stick Figure with playful animation */}
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.4, delay: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
+          animate={isClicked ? {
+            opacity: 1,
+            scale: [1, 1.2, 1],
+            rotate: [0, 360, 360],
+            y: [0, -50, 0]
+          } : {
+            opacity: 1,
+            scale: 1,
+            y: [0, -10, 0]
+          }}
+          whileHover={{
+            rotate: [0, -5, 5, -5, 0],
+            transition: { duration: 0.5 }
+          }}
+          onAnimationComplete={() => {
+            if (isClicked) setIsClicked(false);
+          }}
+          transition={{
+            opacity: { duration: 1.4, delay: 0.6, ease: [0.25, 0.1, 0.25, 1] },
+            scale: isClicked ? { duration: 1, ease: "easeInOut" } : { duration: 1.4, delay: 0.6, ease: [0.25, 0.1, 0.25, 1] },
+            rotate: isClicked ? { duration: 1, ease: "easeInOut" } : {},
+            y: isClicked ? { duration: 1, ease: "easeOut" } : { duration: 2, delay: 2, repeat: Infinity, ease: "easeInOut" }
+          }}
           style={{ y: photoY }}
-          whileHover={{ scale: 1.02, y: -8 }}
-          className="relative group mx-auto w-full max-w-md lg:max-w-none"
+          onClick={() => setIsClicked(true)}
+          className="relative mx-auto w-full max-w-md lg:max-w-none cursor-pointer"
         >
           <div className="relative">
             <img
-              src={photo}
-              alt="Philip"
-              className="w-full aspect-square object-cover rounded-3xl sm:rounded-[2.5rem] shadow-[0_4px_6px_rgba(0,0,0,0.07)] transition-shadow duration-300 group-hover:shadow-[0_8px_16px_rgba(0,0,0,0.1)]"
+              src={stickFigure}
+              alt="Stick figure representation"
+              className="w-full aspect-square object-contain rounded-3xl sm:rounded-[2.5rem] bg-white transition-transform duration-300"
             />
-            {/* Subtle gradient overlay on hover */}
-            <div className="absolute inset-0 rounded-3xl sm:rounded-[2.5rem] bg-gradient-to-t from-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
           </div>
         </motion.div>
 
