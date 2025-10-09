@@ -19,7 +19,7 @@ const Research = () => {
   ];
 
   return (
-    <section className="min-h-screen flex items-center justify-center px-6 lg:px-12 py-20 bg-white">
+    <section className="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-12 py-12 sm:py-16 lg:py-20 bg-white">
       <div className="max-w-7xl w-full">
 
         {/* Section Title */}
@@ -28,7 +28,7 @@ const Research = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
           viewport={{ once: true, margin: "-50px" }}
-          className="text-4xl md:text-6xl font-semibold mb-20 text-center text-gray-900"
+          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold mb-10 sm:mb-16 lg:mb-20 text-center text-gray-900 px-2"
         >
           Research
         </motion.h2>
@@ -39,7 +39,7 @@ const Research = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center"
+          className="flex flex-col lg:grid lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 items-center"
         >
 
           {/* Left side - Photo */}
@@ -68,7 +68,7 @@ const Research = () => {
           </motion.div>
 
           {/* Right side - Content */}
-          <div className="space-y-6 order-1 lg:order-2">
+          <div className="space-y-4 sm:space-y-6 order-1 lg:order-2 w-full">
 
             {/* Research Badge */}
             <motion.div
@@ -97,11 +97,12 @@ const Research = () => {
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
               viewport={{ once: true }}
+              className="px-2"
             >
-              <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">
+              <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-2">
                 Energy-Efficient Cryptography Research
               </h3>
-              <p className="text-lg text-gray-500 mb-1">
+              <p className="text-base sm:text-lg text-gray-500 mb-1">
                 Bergen Community College STEM Research Center
               </p>
               <p className="text-sm text-emerald-400 font-medium">
@@ -115,17 +116,17 @@ const Research = () => {
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.5 }}
               viewport={{ once: true }}
-              className="space-y-4"
+              className="space-y-3 sm:space-y-4 px-2"
             >
-              <p className="text-gray-600 leading-relaxed">
+              <p className="text-gray-600 leading-relaxed text-sm sm:text-base">
                 Investigated whether optimizing encryption choices—algorithm type, key size,
                 and hardware platform—could significantly reduce energy consumption and
                 environmental impact.
               </p>
-              <p className="text-gray-600 leading-relaxed">
+              <p className="text-gray-600 leading-relaxed text-sm sm:text-base">
                 Collected performance data across multiple encryption algorithms (RSA, AES with varying key sizes, Hill Cipher) on different platforms including Raspberry Pi and AWS EC2.
               </p>
-              <p className="text-gray-600 leading-relaxed">
+              <p className="text-gray-600 leading-relaxed text-sm sm:text-base">
                 Built a linear regression model to predict encryption performance based on collected metrics, exploring whether energy-efficient encryption configurations could be identified through machine learning.
               </p>
             </motion.div>
@@ -136,15 +137,15 @@ const Research = () => {
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.6 }}
               viewport={{ once: true }}
-              className="bg-gradient-to-r from-green-900/30 to-emerald-900/30 border border-green-800/50 rounded-2xl p-4 shadow-sm"
+              className="bg-gradient-to-r from-green-900/30 to-emerald-900/30 border border-green-800/50 rounded-xl sm:rounded-2xl p-3 sm:p-4 shadow-sm mx-2"
             >
-              <h4 className="text-emerald-600 font-semibold mb-2 flex items-center gap-2">
-                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <h4 className="text-emerald-600 font-semibold mb-2 flex items-center gap-2 text-sm sm:text-base">
+                <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M6.672 1.911a1 1 0 10-1.932.518l.259.966a1 1 0 001.932-.518l-.26-.966zM2.429 4.74a1 1 0 10-.517 1.932l.966.259a1 1 0 00.517-1.932l-.966-.26zm8.814-.569a1 1 0 00-1.415-1.414l-.707.707a1 1 0 101.415 1.415l.707-.708zm-7.071 7.072l.707-.707A1 1 0 003.465 9.12l-.708.707a1 1 0 001.415 1.415zm3.2-5.171a1 1 0 00-1.3 1.3l4 10a1 1 0 001.823.075l1.38-2.759 3.018 3.02a1 1 0 001.414-1.415l-3.019-3.02 2.76-1.379a1 1 0 00-.076-1.822l-10-4z" clipRule="evenodd" />
                 </svg>
                 Research Goal
               </h4>
-              <p className="text-gray-600 text-sm leading-relaxed">
+              <p className="text-gray-600 text-xs sm:text-sm leading-relaxed">
                 Determine if optimal encryption setups could save energy across millions of devices
                 and reduce the environmental footprint of cryptographic operations.
               </p>
@@ -157,7 +158,7 @@ const Research = () => {
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.7 }}
               viewport={{ once: true }}
-              className="space-y-3"
+              className="space-y-2 sm:space-y-3 px-2"
             >
               {highlights.map((highlight, index) => (
                 <motion.div
@@ -166,14 +167,14 @@ const Research = () => {
                   whileInView={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.4, delay: 0.8 + index * 0.1 }}
                   viewport={{ once: true }}
-                  className="flex items-start gap-3"
+                  className="flex items-start gap-2 sm:gap-3"
                 >
-                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gradient-to-br from-green-600 to-emerald-500 flex items-center justify-center mt-0.5">
-                    <svg className="w-3 h-3 text-gray-900" fill="currentColor" viewBox="0 0 20 20">
+                  <div className="flex-shrink-0 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-gradient-to-br from-green-600 to-emerald-500 flex items-center justify-center mt-0.5">
+                    <svg className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-gray-900" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
                   </div>
-                  <p className="text-gray-600 text-sm leading-relaxed">
+                  <p className="text-gray-600 text-xs sm:text-sm leading-relaxed">
                     {highlight}
                   </p>
                 </motion.div>

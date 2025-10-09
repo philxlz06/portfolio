@@ -36,7 +36,7 @@ const Contact = () => {
   ];
 
   return (
-    <section className="min-h-screen flex flex-col items-center justify-center px-6 py-20 bg-white">
+    <section className="min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 py-12 sm:py-16 lg:py-20 bg-white">
       <div className="max-w-4xl w-full">
 
         {/* Profile Photo */}
@@ -46,13 +46,13 @@ const Contact = () => {
           whileHover={{ scale: 1.1, rotate: [0, -5, 5, 0] }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="flex justify-center mb-8"
+          className="flex justify-center mb-6 sm:mb-8"
         >
           <div className="relative group cursor-pointer">
             <img
               src={photo}
               alt="Philip"
-              className="w-32 h-32 rounded-full object-cover shadow-[0_4px_6px_rgba(0,0,0,0.07)] border-2 border-gray-200 group-hover:shadow-[0_12px_24px_rgba(0,0,0,0.15)] group-hover:border-blue-500 transition-all duration-300"
+              className="w-24 h-24 sm:w-32 sm:h-32 rounded-full object-cover shadow-[0_4px_6px_rgba(0,0,0,0.07)] border-2 border-gray-200 group-hover:shadow-[0_12px_24px_rgba(0,0,0,0.15)] group-hover:border-blue-500 transition-all duration-300"
             />
             {/* Glow effect on hover */}
             <div className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-r from-purple-600/20 to-blue-600/20 blur-xl -z-10"></div>
@@ -65,9 +65,9 @@ const Contact = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
           viewport={{ once: true, margin: "-50px" }}
-          className="text-center mb-16"
+          className="text-center mb-10 sm:mb-14 lg:mb-16 px-2"
         >
-          <h2 className="text-4xl md:text-6xl font-semibold mb-6 text-gray-900">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold mb-4 sm:mb-6 text-gray-900">
             Let's Connect
           </h2>
           <motion.p
@@ -75,7 +75,7 @@ const Contact = () => {
             whileInView={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.4 }}
             viewport={{ once: true }}
-            className="text-lg md:text-xl text-gray-500"
+            className="text-base sm:text-lg md:text-xl text-gray-500"
           >
             Reach out for opportunities or just to say hello
           </motion.p>
@@ -87,7 +87,7 @@ const Contact = () => {
           whileInView={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.2 }}
           viewport={{ once: true }}
-          className="flex justify-center gap-6 flex-wrap mb-20"
+          className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 lg:gap-6 flex-wrap mb-12 sm:mb-16 lg:mb-20"
         >
           {socialLinks.map((link, index) => (
             <motion.a
@@ -101,7 +101,7 @@ const Contact = () => {
               viewport={{ once: true }}
               whileHover={{ scale: 1.1, y: -8 }}
               whileTap={{ scale: 0.95 }}
-              className={`group relative flex items-center gap-3 px-6 py-4 bg-gray-50 border border-gray-200 rounded-2xl transition-all duration-300 ${link.color} hover:border-transparent`}
+              className={`group relative flex items-center justify-center gap-2 sm:gap-3 px-5 py-3 sm:px-6 sm:py-4 bg-gray-50 border border-gray-200 rounded-xl sm:rounded-2xl transition-all duration-300 ${link.color} hover:border-transparent min-h-[48px] w-full sm:w-auto`}
             >
               {/* Icon */}
               <motion.div
@@ -113,7 +113,7 @@ const Contact = () => {
               </motion.div>
 
               {/* Name */}
-              <span className="text-gray-900 font-medium group-hover:text-white transition-colors duration-300">
+              <span className="text-gray-900 font-medium group-hover:text-white transition-colors duration-300 text-sm sm:text-base">
                 {link.name}
               </span>
 
@@ -128,7 +128,7 @@ const Contact = () => {
               </svg>
 
               {/* Hover Glow Effect */}
-              <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-r from-purple-600/30 to-blue-600/30 blur-xl -z-10"></div>
+              <div className="absolute inset-0 rounded-xl sm:rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-r from-purple-600/30 to-blue-600/30 blur-xl -z-10"></div>
             </motion.a>
           ))}
         </motion.div>

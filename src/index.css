@@ -23,4 +23,26 @@
   * {
     scroll-behavior: smooth;
   }
+
+  /* Reduce motion for users who prefer reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Optimize scroll performance on mobile */
+  @media (max-width: 768px) {
+    * {
+      will-change: auto !important;
+    }
+
+    /* Prevent overscroll bounce on mobile */
+    body {
+      overscroll-behavior-y: none;
+    }
+  }
 }

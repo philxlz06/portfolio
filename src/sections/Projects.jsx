@@ -19,7 +19,7 @@ const Projects = () => {
   ];
 
   return (
-    <section className="min-h-screen flex items-center justify-center px-6 lg:px-12 py-20 bg-gray-50">
+    <section className="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-12 py-12 sm:py-16 lg:py-20 bg-gray-50">
       <div className="max-w-7xl w-full">
 
         {/* Section Title */}
@@ -28,13 +28,13 @@ const Projects = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
           viewport={{ once: true, margin: "-50px" }}
-          className="text-4xl md:text-6xl font-semibold mb-20 text-center text-gray-900"
+          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold mb-10 sm:mb-16 lg:mb-20 text-center text-gray-900 px-2"
         >
           Projects
         </motion.h2>
 
         {/* RAG Pipeline Project */}
-        <div className="space-y-12">
+        <div className="space-y-8 sm:space-y-10 lg:space-y-12">
 
           {/* Project Header */}
           <motion.div
@@ -42,12 +42,12 @@ const Projects = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true, margin: "-100px" }}
-            className="text-center space-y-4"
+            className="text-center space-y-3 sm:space-y-4 px-2"
           >
-            <h3 className="text-3xl md:text-5xl font-bold text-gray-900">
+            <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900">
               RAG Pipeline
             </h3>
-            <p className="text-xl md:text-2xl text-gray-500">
+            <p className="text-lg sm:text-xl md:text-2xl text-gray-500">
               Full-Stack Retrieval-Augmented Generation System
             </p>
           </motion.div>
@@ -109,48 +109,48 @@ const Projects = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
             viewport={{ once: true, margin: "-100px" }}
-            className="bg-white/50 backdrop-blur-sm rounded-3xl p-8 lg:p-12 border border-gray-200 space-y-8 shadow-[0_4px_6px_rgba(0,0,0,0.07)] hover:shadow-[0_12px_24px_rgba(0,0,0,0.12)] hover:scale-[1.02] hover:-translate-y-1 transition-all duration-300 cursor-pointer"
+            className="bg-white/50 backdrop-blur-sm rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-12 border border-gray-200 space-y-6 sm:space-y-8 shadow-[0_4px_6px_rgba(0,0,0,0.07)] hover:shadow-[0_12px_24px_rgba(0,0,0,0.12)] hover:scale-[1.02] hover:-translate-y-1 transition-all duration-300 cursor-pointer"
           >
 
             {/* Key Features */}
-            <div className="space-y-4">
-              <h4 className="text-2xl font-semibold text-gray-900 mb-6">Key Features</h4>
+            <div className="space-y-3 sm:space-y-4">
+              <h4 className="text-xl sm:text-2xl font-semibold text-gray-900 mb-4 sm:mb-6">Key Features</h4>
 
-              <div className="space-y-4">
-                <div className="flex gap-4">
-                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-purple-600 to-blue-500 flex items-center justify-center">
-                    <svg className="w-4 h-4 text-gray-900" fill="currentColor" viewBox="0 0 20 20">
+              <div className="space-y-3 sm:space-y-4">
+                <div className="flex gap-3 sm:gap-4">
+                  <div className="flex-shrink-0 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-gradient-to-br from-purple-600 to-blue-500 flex items-center justify-center">
+                    <svg className="w-3 h-3 sm:w-4 sm:h-4 text-gray-900" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                     </svg>
                   </div>
                   <div>
-                    <p className="text-gray-600 leading-relaxed">
+                    <p className="text-gray-600 leading-relaxed text-sm sm:text-base">
                       Architected a modular RAG system with document ingestion, intelligent chunking, vector similarity search (FAISS), and GPT integration for context-aware responses
                     </p>
                   </div>
                 </div>
 
-                <div className="flex gap-4">
-                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-purple-600 to-blue-500 flex items-center justify-center">
-                    <svg className="w-4 h-4 text-gray-900" fill="currentColor" viewBox="0 0 20 20">
+                <div className="flex gap-3 sm:gap-4">
+                  <div className="flex-shrink-0 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-gradient-to-br from-purple-600 to-blue-500 flex items-center justify-center">
+                    <svg className="w-3 h-3 sm:w-4 sm:h-4 text-gray-900" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                     </svg>
                   </div>
                   <div>
-                    <p className="text-gray-600 leading-relaxed">
+                    <p className="text-gray-600 leading-relaxed text-sm sm:text-base">
                       Developed interactive Next.js frontend for real-time document upload, query processing, and response visualization
                     </p>
                   </div>
                 </div>
 
-                <div className="flex gap-4">
-                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-purple-600 to-blue-500 flex items-center justify-center">
-                    <svg className="w-4 h-4 text-gray-900" fill="currentColor" viewBox="0 0 20 20">
+                <div className="flex gap-3 sm:gap-4">
+                  <div className="flex-shrink-0 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-gradient-to-br from-purple-600 to-blue-500 flex items-center justify-center">
+                    <svg className="w-3 h-3 sm:w-4 sm:h-4 text-gray-900" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                     </svg>
                   </div>
                   <div>
-                    <p className="text-gray-600 leading-relaxed">
+                    <p className="text-gray-600 leading-relaxed text-sm sm:text-base">
                       Engineered scalable FastAPI backend with automated parsing pipelines, embedding optimization, and RESTful API design
                     </p>
                   </div>
@@ -160,8 +160,8 @@ const Projects = () => {
 
             {/* Tech Stack */}
             <div>
-              <h4 className="text-xl font-semibold text-gray-900 mb-4">Tech Stack</h4>
-              <div className="flex flex-wrap gap-3">
+              <h4 className="text-lg sm:text-xl font-semibold text-gray-900 mb-3 sm:mb-4">Tech Stack</h4>
+              <div className="flex flex-wrap gap-2 sm:gap-3">
                 {techStack.map((tech, index) => (
                   <motion.span
                     key={tech.name}
@@ -171,7 +171,7 @@ const Projects = () => {
                     viewport={{ once: true }}
                     whileHover={{ scale: 1.1, rotate: [0, -3, 3, 0] }}
                     whileTap={{ scale: 0.95 }}
-                    className={`px-4 py-2 bg-gradient-to-r ${tech.color} rounded-full text-gray-900 text-sm font-medium shadow-lg hover:shadow-xl transition-shadow duration-300 cursor-pointer`}
+                    className={`px-3 py-1.5 sm:px-4 sm:py-2 bg-gradient-to-r ${tech.color} rounded-full text-gray-900 text-xs sm:text-sm font-medium shadow-lg hover:shadow-xl transition-shadow duration-300 cursor-pointer min-h-[36px] flex items-center`}
                   >
                     {tech.name}
                   </motion.span>
@@ -180,8 +180,8 @@ const Projects = () => {
             </div>
 
             {/* Project Note */}
-            <div className="pt-4 border-t border-gray-200">
-              <p className="text-sm text-gray-500 italic">
+            <div className="pt-3 sm:pt-4 border-t border-gray-200">
+              <p className="text-xs sm:text-sm text-gray-500 italic">
                 Interface Showcase — Demonstrates full-stack architecture and design
               </p>
             </div>
