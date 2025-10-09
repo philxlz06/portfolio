@@ -1,11 +1,37 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { useRef } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import hack1 from '../assets/hack1.png';
 import hack2 from '../assets/hack2.png';
 import hack3 from '../assets/hack3.png';
 
 const Achievements = () => {
   const galleryRef = useRef(null);
+  const [isMobile, setIsMobile] = useState(false);
+  const [imagesLoaded, setImagesLoaded] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  // Preload images to prevent layout shift
+  useEffect(() => {
+    const images = [hack1, hack2, hack3];
+    let loadedCount = 0;
+
+    images.forEach((src) => {
+      const img = new Image();
+      img.src = src;
+      img.onload = () => {
+        loadedCount++;
+        if (loadedCount === images.length) {
+          setImagesLoaded(true);
+        }
+      };
+    });
+  }, []);
 
   // Track scroll progress through the gallery section
   const { scrollYProgress } = useScroll({
@@ -13,9 +39,9 @@ const Achievements = () => {
     offset: ["start end", "end start"]
   });
 
-  // Horizontal scroll effect - photos slide from right to left
-  // Start at 0 to show first photo fully, adjusted end value to prevent blank space
-  const x = useTransform(scrollYProgress, [0.2, 0.9], [0, -1600]);
+  // Horizontal scroll effect - optimized for mobile with reduced distance
+  const scrollDistance = isMobile ? -1200 : -1600;
+  const x = useTransform(scrollYProgress, [0.2, 0.9], [0, scrollDistance]);
 
   return (
     <>
@@ -114,9 +140,22 @@ const Achievements = () => {
         className="h-[250vh] sm:h-[300vh] lg:h-[350vh] relative bg-gray-50"
       >
         <div className="sticky top-0 h-screen flex items-center overflow-hidden px-4 sm:px-6 lg:px-12">
+          {/* Loading skeleton */}
+          {!imagesLoaded && (
+            <div className="flex gap-4 sm:gap-6 lg:gap-8">
+              {[1, 2, 3].map((i) => (
+                <div
+                  key={i}
+                  className="flex-shrink-0 w-[85vw] sm:w-[75vw] md:w-[65vw] lg:w-[50vw] h-[60vh] sm:h-[65vh] md:h-[70vh] lg:h-[75vh] bg-gray-200 rounded-2xl sm:rounded-3xl animate-pulse"
+                />
+              ))}
+            </div>
+          )}
+
+          {/* Actual photos with optimized rendering */}
           <motion.div
             style={{ x }}
-            className="flex gap-4 sm:gap-6 lg:gap-8"
+            className={`flex gap-4 sm:gap-6 lg:gap-8 ${!imagesLoaded ? 'hidden' : ''}`}
           >
             {[
               { src: hack1, alt: "Hackathon moment 1" },
@@ -125,15 +164,27 @@ const Achievements = () => {
             ].map((photo, index) => (
               <motion.div
                 key={index}
-                whileHover={{ scale: 1.05, y: -8 }}
-                transition={{ duration: 0.3, ease: "easeOut" }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: imagesLoaded ? 1 : 0 }}
+                transition={{ duration: 0.4, delay: index * 0.1 }}
+                whileHover={!isMobile ? { scale: 1.03, y: -4 } : {}}
                 className="flex-shrink-0 w-[85vw] sm:w-[75vw] md:w-[65vw] lg:w-[50vw] cursor-pointer"
+                style={{ willChange: 'transform' }}
               >
-                <motion.img
-                  src={photo.src}
-                  alt={photo.alt}
-                  className="w-full h-[60vh] sm:h-[65vh] md:h-[70vh] lg:h-[75vh] object-cover rounded-2xl sm:rounded-3xl border border-gray-200 shadow-[0_8px_16px_rgba(0,0,0,0.1)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.2)] transition-shadow duration-300"
-                />
+                {/* Aspect ratio container to prevent layout shift */}
+                <div className="relative w-full" style={{ paddingBottom: '133.33%' }}>
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 w-full h-full object-cover rounded-2xl sm:rounded-3xl border border-gray-200 shadow-[0_8px_16px_rgba(0,0,0,0.1)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.2)] transition-shadow duration-300"
+                    style={{
+                      transform: 'translateZ(0)',
+                      backfaceVisibility: 'hidden',
+                    }}
+                  />
+                </div>
               </motion.div>
             ))}
           </motion.div>

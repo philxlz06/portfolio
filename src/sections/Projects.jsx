@@ -69,6 +69,8 @@ const Projects = () => {
                     key={index}
                     src={screenshot.src}
                     alt={screenshot.alt}
+                    loading="lazy"
+                    decoding="async"
                     initial={false}
                     animate={{
                       opacity: activeScreenshot === index ? 1 : 0,
@@ -76,6 +78,10 @@ const Projects = () => {
                     }}
                     transition={{ duration: 0.5 }}
                     className="absolute inset-0 w-full h-full object-cover"
+                    style={{
+                      transform: 'translateZ(0)',
+                      backfaceVisibility: 'hidden',
+                    }}
                   />
                 ))}
               </div>

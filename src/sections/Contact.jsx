@@ -52,7 +52,13 @@ const Contact = () => {
             <img
               src={photo}
               alt="Philip"
+              loading="eager"
+              decoding="async"
               className="w-24 h-24 sm:w-32 sm:h-32 rounded-full object-cover shadow-[0_4px_6px_rgba(0,0,0,0.07)] border-2 border-gray-200 group-hover:shadow-[0_12px_24px_rgba(0,0,0,0.15)] group-hover:border-blue-500 transition-all duration-300"
+              style={{
+                transform: 'translateZ(0)',
+                backfaceVisibility: 'hidden',
+              }}
             />
             {/* Glow effect on hover */}
             <div className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-r from-purple-600/20 to-blue-600/20 blur-xl -z-10"></div>

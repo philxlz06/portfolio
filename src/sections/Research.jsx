@@ -59,7 +59,13 @@ const Research = () => {
               <img
                 src={presentPhoto}
                 alt="Presenting research to judges"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
+                style={{
+                  transform: 'translateZ(0)',
+                  backfaceVisibility: 'hidden',
+                }}
               />
 
               {/* Green glow effect for environmental theme */}

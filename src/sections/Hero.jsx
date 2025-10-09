@@ -106,7 +106,13 @@ const Hero = () => {
             <img
               src={stickFigure}
               alt="Stick figure representation"
+              loading="eager"
+              decoding="async"
               className="w-full aspect-square object-contain rounded-2xl sm:rounded-3xl lg:rounded-[2.5rem] bg-white transition-transform duration-300"
+              style={{
+                transform: 'translateZ(0)',
+                backfaceVisibility: 'hidden',
+              }}
             />
           </div>
         </motion.div>

@@ -44,5 +44,19 @@
     body {
       overscroll-behavior-y: none;
     }
+
+    /* Optimize image rendering on mobile */
+    img {
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
+    }
+  }
+
+  /* Performance optimizations for horizontal scroll galleries */
+  .sticky {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
   }
 }
