@@ -4,7 +4,7 @@ import hack1 from '../assets/hack1.png'; // The prize/award photo
 const Achievements = () => {
 
   return (
-    <section className="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-12 py-12 sm:py-16 lg:py-20 bg-gray-50">
+    <section className="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-12 py-16 sm:py-20 lg:py-24 bg-[#fbfbfd]">
       <div className="max-w-7xl w-full">
 
         {/* Section Title */}

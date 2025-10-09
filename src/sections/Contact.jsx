@@ -36,7 +36,7 @@ const Contact = () => {
   ];
 
   return (
-    <section className="min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 py-12 sm:py-16 lg:py-20 bg-white">
+    <section className="min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 py-16 sm:py-20 lg:py-24 bg-white">
       <div className="max-w-4xl w-full">
 
         {/* Profile Photo */}
