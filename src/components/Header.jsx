@@ -1,19 +1,20 @@
 import { commands, nav, site } from '../data';
 import ExternalLink from './ExternalLink';
 import Robot from './Robot';
+import ThemeToggle from './ThemeToggle';
 
 const nameWords = site.name.split(' ');
 const lastWord = nameWords.pop();
 const firstWords = nameWords.length ? `${nameWords.join(' ')} ` : '';
 
-export default function Header({ toggle }) {
+export default function Header() {
   return (
     <header className="header">
       <div className="topline">
         <p className="topline-cmd">
           <span className="prompt">{site.prompt}</span> {commands.whoami}
         </p>
-        {toggle}
+        <ThemeToggle />
       </div>
 
       <div className="hero">

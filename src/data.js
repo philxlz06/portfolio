@@ -8,6 +8,12 @@ export const site = {
   robotAlt: 'Pixel-art robot with a blinking chest light',
 };
 
+// Theme toggle labels (the button names the mode it switches to)
+export const themeLabels = {
+  light: '[ light mode ]',
+  dark: '[ dark mode ]',
+};
+
 // The "command" shown above each section
 export const commands = {
   whoami: 'whoami',

@@ -50,7 +50,21 @@
     />
 
     <!-- Theme Color -->
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#0a0d0a" />
+
+    <!-- Apply the saved theme before first paint (dark is the default) -->
+    <script>
+      (function () {
+        var theme = 'dark';
+        try {
+          if (localStorage.getItem('theme') === 'light') theme = 'light';
+        } catch (e) {}
+        document.documentElement.dataset.theme = theme;
+        if (theme === 'light') {
+          document.querySelector('meta[name="theme-color"]').content = '#ffffff';
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

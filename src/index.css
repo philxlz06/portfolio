@@ -20,6 +20,17 @@
   color-scheme: dark;
 }
 
+:root[data-theme='light'] {
+  --bg: #ffffff;
+  --text: #1a1f1a;
+  --dim: #5c675c;
+  --accent: #067a32;
+  --glow: none;
+  --scanlines: none;
+
+  color-scheme: light;
+}
+
 /* ---------- base ---------- */
 
 *,
@@ -203,6 +214,20 @@ a:hover {
   color: var(--dim);
   font-size: 0.8rem;
   white-space: nowrap;
+}
+
+.theme-toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--dim);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
 }
 
 /* ---------- sections ---------- */
