@@ -18,6 +18,7 @@ export const themeLabels = {
 export const commands = {
   whoami: 'whoami',
   projects: 'ls projects/',
+  hackathons: 'cat hackathons.txt',
   now: 'cat now.txt',
   research: 'cat research.txt',
   about: 'cat about.txt',
@@ -69,9 +70,14 @@ export const projects = [
   },
 ];
 
-// One-liner shown under the project cards
-export const projectsNote =
-  "Morgan Stanley Code to Give: selected as one of 100 participants from 2,200+ applicants; I deployed the team's web app to Vercel.";
+// Lines may be plain strings, or { text, link: { label, href } }
+export const hackathons = [
+  {
+    text: 'DivHacks @ Columbia 2025: winner, Emerging Technology Track',
+    link: { label: '↑ recall', href: '#recall' },
+  },
+  "Morgan Stanley Code to Give: 1 of 100 selected from 2,200+ applicants; deployed the team's app to Vercel",
+];
 
 export const now = [
   'shipped incident-agent with auto-deploy on merge',

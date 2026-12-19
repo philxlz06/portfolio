@@ -300,8 +300,36 @@ a:hover {
   margin-top: 0.6rem;
 }
 
-.output > .note {
-  margin-top: 1rem;
+.card:target {
+  border-color: var(--accent);
+}
+
+/* "> " list lines (now.txt, hackathons.txt) */
+
+.lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lines li {
+  display: flex;
+  gap: 1ch;
+}
+
+.lines li + li {
+  margin-top: 0.15rem;
+}
+
+.lines li::before {
+  content: '>';
+  flex: none;
+  color: var(--accent);
+}
+
+.lines a {
+  margin-left: 1ch;
+  white-space: nowrap;
 }
 
 /* stack.txt */
