@@ -41,7 +41,7 @@ export const projects = [
     name: 'agent-runtime',
     badge: '● live',
     description:
-      'Chaos test: 1,000 random worker kills and freezes across 1,913 runs, zero lost runs, duplicate steps, or double refunds; recovery 2.2 s p50 / 3.1 s p95 with a 2 s lease.',
+      'Chaos test of 1,000 random worker kills and freezes across 1,913 runs: zero lost runs, duplicate steps, or double refunds; recovery 2.2 s p50 / 3.1 s p95 with a 2 s lease.',
     detail:
       'durable execution engine for AI agents on Postgres · Python, PostgreSQL, FastAPI, Docker, AWS',
     links: [
@@ -50,21 +50,22 @@ export const projects = [
     ],
   },
   {
-    name: 'incident-agent',
+    name: 'incident-response-agent',
     badge: '● live',
     description:
-      'AI on-call agent that investigates outages and applies fixes only after human approval. Live, self-running demo with a fault injector for 6 failures.',
-    detail: 'built on agent-runtime · Python, FastAPI, PostgreSQL, Prometheus, Docker',
+      'End-to-end eval (4 fault types, 3 runs each): diagnosed 12/12 vs 9/12 for a single-prompt baseline. Fixes run only after human approval, through least-privilege access.',
+    detail:
+      'AI on-call agent built on agent-runtime · Python, Claude API, Prometheus, PostgreSQL, Docker',
     links: [
       { label: 'incident.philx.dev', href: 'https://incident.philx.dev' },
       { label: 'code', href: 'https://github.com/philxlz06/incident-agent' },
     ],
   },
   {
-    name: 'recall',
+    name: 'recall-live',
     badge: '★ winner',
     description:
-      'Voice scheduling assistant for small businesses. Winner, Emerging Technology Track at DivHacks @ Columbia 2025 (240+ participants).',
+      'Voice scheduling assistant. Winner, Emerging Technology Track at DivHacks @ Columbia University (240+ participants).',
     detail: 'my part: I set up its Supabase database',
     links: [{ label: 'devpost', href: 'https://devpost.com/software/recall-gjvuai' }],
   },
@@ -73,21 +74,21 @@ export const projects = [
 // Lines may be plain strings, or { text, link: { label, href } }
 export const hackathons = [
   {
-    text: 'DivHacks @ Columbia 2025: winner, Emerging Technology Track',
-    link: { label: '↑ recall', href: '#recall' },
+    text: 'DivHacks @ Columbia University: winner, Emerging Technology Track',
+    link: { label: '↑ recall-live', href: '#recall-live' },
   },
-  "Morgan Stanley Code to Give: 1 of 100 selected from 2,200+ applicants; deployed the team's app to Vercel",
+  "Morgan Stanley Code to Give: selected as 1 of 100 participants from 2,200+ applicants; deployed the team's web app to Vercel",
 ];
 
 export const now = [
-  'shipped incident-agent with auto-deploy on merge',
+  'shipped incident-response-agent with auto-deploy on merge',
   'grinding LeetCode + reading unfamiliar codebases',
   'open to SWE internships',
 ];
 
 export const research = [
-  'Energy-efficient cryptography (BCC STEM Research Center, May–Aug 2025): benchmarked RSA, AES-256 and Hill cipher on AWS EC2.',
-  'Built a scikit-learn regression model predicting memory and runtime (R² 0.93 memory, 0.72 runtime).',
+  'Energy-efficient cryptography · research intern, BCC STEM Research Center (May–Aug 2025): benchmarked RSA, AES-256, and Hill Cipher on AWS EC2.',
+  'Built a linear regression model in scikit-learn predicting memory use and runtime (R² 0.93 memory, 0.72 runtime).',
 ];
 
 export const about =
@@ -96,11 +97,18 @@ export const about =
 export const stack = [
   { label: 'languages', items: 'Python, SQL, C++ (coursework)' },
   {
-    label: 'tools',
-    items:
-      'FastAPI, asyncio, PostgreSQL, Docker, Linux, AWS (EC2, Lightsail), GitHub Actions, Git, Prometheus',
+    label: 'backend',
+    items: 'FastAPI, asyncio, REST APIs, PostgreSQL (psycopg), Supabase, pytest',
   },
-  { label: 'certs', items: 'AWS Certified Cloud Practitioner' },
+  {
+    label: 'infra & devops',
+    items: 'Docker (Compose), Linux, AWS (EC2, Lightsail), Caddy, GitHub Actions (CI/CD), Git',
+  },
+  {
+    label: 'ai & observability',
+    items: 'Claude API (tool use), LLM evaluation, scikit-learn, Prometheus, Alertmanager',
+  },
+  { label: 'certification', items: 'AWS Certified Cloud Practitioner' },
 ];
 
 export const exit = {
