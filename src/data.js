@@ -5,6 +5,18 @@ export const site = {
   tagline: 'Backend + AI infrastructure. Building reliable agent systems.',
   prompt: 'philip@philx.dev:~$',
   status: 'status: open to internships',
+  robotAlt: 'Pixel-art robot with a blinking chest light',
+};
+
+// The "command" shown above each section
+export const commands = {
+  whoami: 'whoami',
+  projects: 'ls projects/',
+  now: 'cat now.txt',
+  research: 'cat research.txt',
+  about: 'cat about.txt',
+  stack: 'cat stack.txt',
+  exit: 'exit',
 };
 
 export const nav = [
