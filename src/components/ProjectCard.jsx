@@ -3,7 +3,7 @@ import ExternalLink from './ExternalLink';
 export default function ProjectCard({ project }) {
   const { name, badge, description, detail, links } = project;
   return (
-    <article className="card">
+    <article id={name} className="card">
       <header className="card-head">
         <h3 className="card-name">{name}</h3>
         {badge && <span className="badge">{badge}</span>}

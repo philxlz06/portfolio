@@ -1,7 +1,8 @@
 import Header from './components/Header';
+import Lines from './components/Lines';
 import ProjectCard from './components/ProjectCard';
 import Section from './components/Section';
-import { about, commands, exit, now, projects, projectsNote, research, stack } from './data';
+import { about, commands, exit, hackathons, now, projects, research, stack } from './data';
 
 function App() {
   return (
@@ -15,13 +16,14 @@ function App() {
               <ProjectCard key={project.name} project={project} />
             ))}
           </div>
-          <p className="note">{projectsNote}</p>
+        </Section>
+
+        <Section id="hackathons" command={commands.hackathons}>
+          <Lines lines={hackathons} />
         </Section>
 
         <Section id="now" command={commands.now}>
-          {now.map((line) => (
-            <p key={line}>{line}</p>
-          ))}
+          <Lines lines={now} />
         </Section>
 
         <Section id="research" command={commands.research}>
