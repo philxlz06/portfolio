@@ -1,16 +1,57 @@
-# React + Vite
+# Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Source for [philx.dev](https://philx.dev), the personal site of Philip Shaji Baby. It's a single-page
+portfolio covering hackathon achievements, research, projects, and contact details.
 
-Currently, two official plugins are available:
+Built with React 19, Vite 7, Tailwind CSS v4, and Framer Motion.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Getting started
 
-## React Compiler
+Requirements:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Node.js 22.12 or newer (`.nvmrc` pins the major version, so `nvm use` picks it up)
+- pnpm. The exact version is pinned in the `packageManager` field of `package.json`. Any recent
+  pnpm switches to that version automatically. To install pnpm, run `npm install -g pnpm`.
 
-## Expanding the ESLint configuration
+```sh
+nvm use
+pnpm install
+pnpm dev        # start the dev server at http://localhost:5173
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Scripts
+
+| Command             | What it does                                 |
+| ------------------- | -------------------------------------------- |
+| `pnpm dev`          | Start the Vite dev server with hot reload    |
+| `pnpm build`        | Build the production bundle into `dist/`     |
+| `pnpm preview`      | Serve the built `dist/` locally              |
+| `pnpm lint`         | Run ESLint                                   |
+| `pnpm format`       | Format everything with Prettier              |
+| `pnpm format:check` | Check formatting without writing any changes |
+
+## Project structure
+
+```
+index.html          HTML shell plus SEO and social meta tags
+public/             Static files served as-is (favicons)
+src/
+  main.jsx          Entry point
+  App.jsx           Page layout that composes the sections
+  index.css         Tailwind setup, theme tokens, global styles
+  sections/         One component per page section (Hero, Achievements, Research, Projects, Contact)
+  assets/           Images imported by the sections
+```
+
+## Deployment
+
+The site is hosted on [Vercel](https://vercel.com) through its GitHub integration, and there's no
+deploy config in this repo:
+
+- Every push to `main` is built (`pnpm build`) and deployed to production at philx.dev.
+- Other branches and pull requests get Vercel preview deployments.
+
+## CI
+
+`.github/workflows/ci.yml` runs `pnpm install --frozen-lockfile`, `pnpm lint`, and `pnpm build` on
+every pull request and every push to `main`.
