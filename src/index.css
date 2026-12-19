@@ -334,18 +334,16 @@ a:hover {
 
 /* stack.txt */
 
+/* one grid for all rows so the label column fits the longest label */
 .stack {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.15rem 1.5rem;
   margin: 0;
 }
 
 .stack-row {
-  display: grid;
-  grid-template-columns: 11ch 1fr;
-  gap: 0 1rem;
-}
-
-.stack-row + .stack-row {
-  margin-top: 0.15rem;
+  display: contents;
 }
 
 .stack dt {
@@ -387,8 +385,13 @@ a:hover {
     align-self: flex-start;
   }
 
-  .stack-row {
+  .stack {
     grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+
+  .stack-row + .stack-row dt {
+    margin-top: 0.4rem;
   }
 }
 
