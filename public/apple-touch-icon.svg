@@ -1,7 +1,31 @@
-<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- Background -->
-  <rect width="180" height="180" rx="36" fill="#1d1d1f"/>
-
-  <!-- Letter P -->
-  <path d="M50 40 L50 140 L65 140 L65 95 L105 95 C122 95 130 86 130 70 C130 54 122 45 105 45 L50 40 Z M65 55 L105 55 C113 55 115 62 115 70 C115 78 113 85 105 85 L65 85 L65 55 Z" fill="white"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" shape-rendering="crispEdges">
+  <!-- Pixel robot from the site header (src/components/Robot.jsx) -->
+  <rect width="20" height="20" fill="#0a0d0a" />
+  <g fill="#33ff77">
+    <rect x="9" y="4" width="2" height="1" />
+    <rect x="6" y="5" width="8" height="5" />
+    <rect x="5" y="6" width="1" height="3" />
+    <rect x="14" y="6" width="1" height="3" />
+    <rect x="9" y="10" width="2" height="1" />
+    <rect x="6" y="11" width="8" height="4" />
+    <rect x="5" y="11" width="1" height="3" />
+    <rect x="14" y="11" width="1" height="3" />
+    <rect x="7" y="15" width="2" height="2" />
+    <rect x="11" y="15" width="2" height="2" />
+  </g>
+  <g fill="#0a0d0a">
+    <rect x="7" y="6" width="6" height="3" />
+    <rect x="7" y="12" width="6" height="2" />
+  </g>
+  <g fill="#33ff77">
+    <rect x="9" y="3" width="2" height="1" />
+    <rect x="8" y="6" width="1" height="2" />
+    <rect x="11" y="6" width="1" height="2" />
+    <rect x="8" y="12" width="2" height="2" />
+  </g>
+  <g fill="#1c8a44">
+    <rect x="9" y="8" width="2" height="1" />
+    <rect x="11" y="12" width="1" height="1" />
+    <rect x="11" y="13" width="1" height="1" />
+  </g>
 </svg>

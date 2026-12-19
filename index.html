@@ -5,44 +5,60 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Primary Meta Tags -->
-    <title>Philip Shaji Baby | Developer & Researcher</title>
-    <meta name="title" content="Philip Shaji Baby | Developer & Researcher" />
+    <title>Philip Shaji Baby | Backend + AI infrastructure</title>
     <meta
       name="description"
-      content="Second-year CS student building AI solutions and researching energy-efficient cryptography. Winner of Columbia DivHacks 2025."
+      content="Backend + AI infrastructure. Building reliable agent systems: agent-runtime, a durable execution engine for AI agents on Postgres, and incident-agent, an AI on-call agent."
     />
     <meta name="author" content="Philip Shaji Baby" />
-    <meta
-      name="keywords"
-      content="Philip Shaji Baby, Developer, AI, Machine Learning, RAG Pipeline, Cryptography Research, DivHacks, Full-Stack Developer"
-    />
+    <link rel="canonical" href="https://philx.dev/" />
 
-    <!-- Open Graph / Facebook -->
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://philx.dev/" />
-    <meta property="og:title" content="Philip Shaji Baby | Developer & Researcher" />
+    <meta property="og:site_name" content="philx.dev" />
+    <meta property="og:title" content="Philip Shaji Baby | Backend + AI infrastructure" />
     <meta
       property="og:description"
-      content="Second-year CS student building AI solutions and researching energy-efficient cryptography. Winner of Columbia DivHacks 2025."
+      content="Backend + AI infrastructure. Building reliable agent systems: agent-runtime, a durable execution engine for AI agents on Postgres, and incident-agent, an AI on-call agent."
     />
-    <meta property="og:image" content="https://philx.dev/og-image.png" />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://philx.dev/" />
-    <meta property="twitter:title" content="Philip Shaji Baby | Developer & Researcher" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Philip Shaji Baby | Backend + AI infrastructure" />
     <meta
-      property="twitter:description"
-      content="Second-year CS student building AI solutions and researching energy-efficient cryptography. Winner of Columbia DivHacks 2025."
+      name="twitter:description"
+      content="Backend + AI infrastructure. Building reliable agent systems: agent-runtime, a durable execution engine for AI agents on Postgres, and incident-agent, an AI on-call agent."
     />
-    <meta property="twitter:image" content="https://philx.dev/og-image.png" />
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.svg" />
 
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=VT323&display=swap"
+    />
+
     <!-- Theme Color -->
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#0a0d0a" />
+
+    <!-- Apply the saved theme before first paint (dark is the default) -->
+    <script>
+      (function () {
+        var theme = 'dark';
+        try {
+          if (localStorage.getItem('theme') === 'light') theme = 'light';
+        } catch (e) {}
+        document.documentElement.dataset.theme = theme;
+        if (theme === 'light') {
+          document.querySelector('meta[name="theme-color"]').content = '#ffffff';
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

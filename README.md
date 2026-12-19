@@ -1,9 +1,16 @@
 # Portfolio
 
-Source for [philx.dev](https://philx.dev), the personal site of Philip Shaji Baby. It's a single-page
-portfolio covering hackathon achievements, research, projects, and contact details.
+Source for [philx.dev](https://philx.dev), the personal site of Philip Shaji Baby. It's a retro
+terminal-style single page with projects, current focus, research, and stack, in dark and light mode.
 
-Built with React 19, Vite 7, Tailwind CSS v4, and Framer Motion.
+Built with React 19, Vite 7, and plain CSS (custom properties for theming).
+
+## Editing content
+
+All text on the page lives in [`src/data.js`](src/data.js), including project cards, links, section
+commands, and the footer. Change it there; the components only handle layout.
+
+The resume link points to `/resume.pdf`, served from `public/resume.pdf`.
 
 ## Getting started
 
@@ -33,14 +40,14 @@ pnpm dev        # start the dev server at http://localhost:5173
 ## Project structure
 
 ```
-index.html          HTML shell plus SEO and social meta tags
-public/             Static files served as-is (favicons)
+index.html          HTML shell: meta tags, fonts, and the inline script that applies the saved theme
+public/             Static files served as-is (favicons, resume.pdf)
 src/
+  data.js           All site copy
   main.jsx          Entry point
-  App.jsx           Page layout that composes the sections
-  index.css         Tailwind setup, theme tokens, global styles
-  sections/         One component per page section (Hero, Achievements, Research, Projects, Contact)
-  assets/           Images imported by the sections
+  App.jsx           Page layout: the header, then one section per "command"
+  index.css         Theme variables (dark and light) and all styles
+  components/       Header, ThemeToggle, Robot, Section, ProjectCard, ExternalLink
 ```
 
 ## Deployment
