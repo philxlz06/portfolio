@@ -24,9 +24,6 @@ const Hero = () => {
   const line2Opacity = useTransform(scrollYProgress, [0, 0.5], [1, isMobile ? 1 : 0]);
   const line2X = useTransform(scrollYProgress, [0, 0.5], [0, isMobile ? 0 : 100]);
 
-  const line3Opacity = useTransform(scrollYProgress, [0, 0.5], [1, isMobile ? 1 : 0]);
-  const line3X = useTransform(scrollYProgress, [0, 0.5], [0, isMobile ? 0 : -100]);
-
   return (
     <section
       ref={sectionRef}
