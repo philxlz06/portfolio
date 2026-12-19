@@ -2,17 +2,15 @@ import { motion } from 'framer-motion';
 import hack1 from '../assets/hack1.png'; // The prize/award photo
 
 const Achievements = () => {
-
   return (
     <section className="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-12 py-16 sm:py-20 lg:py-24 bg-[#fbfbfd]">
       <div className="max-w-7xl w-full">
-
         {/* Section Title */}
         <motion.h2
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
-          viewport={{ once: true, margin: "-50px" }}
+          viewport={{ once: true, margin: '-50px' }}
           className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold mb-10 sm:mb-16 lg:mb-20 text-center text-gray-900 px-2"
         >
           Achievements
@@ -23,10 +21,9 @@ const Achievements = () => {
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          viewport={{ once: true, margin: "-100px" }}
+          viewport={{ once: true, margin: '-100px' }}
           className="flex flex-col lg:grid lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 items-center"
         >
-
           {/* Left side - Photo */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
@@ -56,7 +53,6 @@ const Achievements = () => {
 
           {/* Right side - Content */}
           <div className="space-y-4 sm:space-y-6 order-1 lg:order-2 w-full">
-
             {/* Award Badge */}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
@@ -129,16 +125,23 @@ const Achievements = () => {
                 className="inline-flex items-center gap-2 bg-white text-black px-6 sm:px-8 py-3 sm:py-4 rounded-full font-medium hover:bg-gray-200 hover:shadow-md transition-all duration-300 text-sm sm:text-base min-h-[44px]"
               >
                 View on Devpost
-                <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                <svg
+                  className="w-4 h-4 sm:w-5 sm:h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                  />
                 </svg>
               </motion.a>
             </motion.div>
-
           </div>
-
         </motion.div>
-
       </div>
     </section>
   );

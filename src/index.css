@@ -1,4 +1,7 @@
-@import "tailwindcss";
+/* Only scan app sources for class names (not README, CI config, etc.) */
+@import 'tailwindcss' source(none);
+@source '../index.html';
+@source '.';
 
 @theme {
   --color-accent-blue: #0071e3;
@@ -9,7 +12,9 @@
   --color-text-primary: #1d1d1f;
   --color-text-secondary: #86868b;
 
-  --font-family-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-family-sans:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI', Roboto,
+    Helvetica, Arial, sans-serif;
 }
 
 @layer base {
